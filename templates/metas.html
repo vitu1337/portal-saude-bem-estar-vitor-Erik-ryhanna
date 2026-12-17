@@ -1,0 +1,29 @@
+<section class="card">
+    <h2>Metas</h2>
+    <form method="post" action="{{ url_for('user.metas_nova') }}" class="form-meta">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="titulo" placeholder="Nova meta..." maxlength="120" required aria-label="Título da meta">
+      <select name="tipo" aria-label="Tipo da meta"><option value="peso">Peso (kg)</option><option value="gordura">% Gordura</option></select>
+      <small class="largo">Peso de {{ limites.peso[0] }} a {{ limites.peso[1] }} kg ou gordura de {{ limites.gordura[0] }} a {{ limites.gordura[1] }}%.</small>
+      <input name="valor_alvo" inputmode="decimal" placeholder="Valor alvo" required aria-label="Valor alvo">
+      <label>Prazo opcional<input type="date" name="prazo"></label>
+      <button class="btn pequeno" type="submit">+ Adicionar</button>
+    </form>
+    <ul class="metas">
+      {% for m in metas %}
+      <li>
+        <form method="post" action="{{ url_for('user.metas_alternar', meta_id=m.meta_id) }}" class="meta-linha">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="checkbox" {{ 'checked' if m.concluida }} onchange="this.form.requestSubmit()" aria-label="Meta concluída">
+          <span class="{{ 'feita' if m.concluida }}">{{ m.titulo }}</span>
+        </form>
+        <small>Alvo: {{ m.valor_alvo }}{{ ' kg' if m.tipo == 'peso' else '%' }}{{ ' · prazo ' ~ m.prazo_br if m.prazo_br }} — {{ m.progresso }}% concluído</small>
+        <div class="barra"><div style="width: {{ m.progresso }}%"></div></div>
+        <form method="post" action="{{ url_for('user.metas_excluir', meta_id=m.meta_id) }}" onsubmit="return confirm('Excluir esta meta?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link-perigo" type="submit">Excluir</button>
+        </form>
+      </li>
+      {% else %}<li class="aviso">Nenhuma meta cadastrada.</li>{% endfor %}
+    </ul>
+  </section>

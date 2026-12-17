@@ -1,0 +1,12 @@
+<section class="card">
+    <div class="cabecalho">
+      <div><h2>Evolução e metas</h2>
+        <p class="aviso">Variação de peso e gordura em relação às suas metas ativas.</p></div>
+      <div class="filtros" id="filtro-periodo" role="group" aria-label="Periodicidade">
+        <button type="button" data-p="todos" class="ativo" aria-pressed="true">Todos</button>
+        {% for chave, nome in PERIODICIDADES.items() %}<button type="button" data-p="{{ chave }}" aria-pressed="false">{{ nome }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="grafico"><canvas id="grafico-evolucao" aria-label="Gráfico de evolução de peso e gordura" role="img"></canvas></div>
+    <p class="aviso" id="grafico-vazio" hidden>Registre uma medição para ver o gráfico.</p>
+  </section>

@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Só o servidor Flask (firebase-admin, que ignora estas regras) acessa o banco.
+    // Nenhum cliente (navegador/app) lê ou grava diretamente.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

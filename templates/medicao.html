@@ -1,0 +1,21 @@
+<section class="card">
+  <h2>Nova medição</h2>
+  <p class="aviso">Os cálculos de IMC e Percentual de Gordura (Deurenberg) são processados automaticamente pelo servidor, com a idade, o sexo e a altura do seu perfil.</p>
+  <form id="registrar" method="post" action="{{ url_for('user.historico_novo') }}" enctype="multipart/form-data" class="form-medicao">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+      <label>Peso Atual (kg) *<input name="peso" inputmode="decimal" placeholder="70,5" aria-describedby="faixa-peso" required></label>
+      <small id="faixa-peso">{{ limites.peso[0] }} a {{ limites.peso[1] }} kg</small>
+      <label>Periodicidade *
+        <select name="periodicidade" required>
+          {% for chave, nome in PERIODICIDADES.items() %}<option value="{{ chave }}" {{ 'selected' if chave == 'mensal' }}>{{ nome }}</option>{% endfor %}
+        </select></label>
+    </div>
+    <div>
+      <label>Foto da medição * (JPG, JPEG, PNG ou WEBP, formulário até 4 MiB)
+        <input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required></label>
+      <label>Observações<textarea name="observacoes" rows="3" maxlength="300" placeholder="Observação sobre o registro"></textarea></label>
+    </div>
+    <div class="direita"><button class="btn" type="submit">Salvar Medição e Foto</button></div>
+  </form>
+</section>

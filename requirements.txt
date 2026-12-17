@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+firebase-admin>=6.5,<8
+gunicorn>=22
+python-dotenv>=1.0,<2
+Werkzeug>=3.0,<4
+Pillow>=10,<14
+google-cloud-firestore>=2.11,<3

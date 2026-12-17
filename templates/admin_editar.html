@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Editar usuário{% endblock %}
+{% block conteudo %}<section class="card form-card">
+<p class="eyebrow">Administração / edição</p>
+<h1>Editar usuário</h1>
+<form method="post" class="grade-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Nome<input name="nome" value="{{ usuario.nome }}" required maxlength="120">
+</label>
+<label>E-mail<input type="email" name="email" value="{{ usuario.email }}" required>
+</label>
+<label>Idade<input type="number" name="idade" min="18" max="120" value="{{ usuario.idade }}" required>
+</label>
+<label>Sexo<select name="sexo">
+<option value="1" {{ 'selected' if usuario.sexo == 1 }}>Masculino</option>
+<option value="0" {{ 'selected' if usuario.sexo == 0 }}>Feminino</option>
+</select>
+</label>
+<label>Altura<input name="altura" value="{{ usuario.altura }}" required>
+</label>
+<label>Nova senha (opcional)<input type="password" name="nova_senha" minlength="8" autocomplete="new-password">
+</label>
+<button type="submit" class="btn largo">Salvar</button>
+</form>
+<a href="{{ url_for('admin.dashboard') }}">Voltar ao painel</a>
+</section>{% endblock %}

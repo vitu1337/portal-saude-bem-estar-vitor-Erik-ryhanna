@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<div class="home"><section class="hero"><p class="eyebrow">VitalCore · Saúde e bem-estar</p><h1>Histórico de saúde</h1><p>Reúna as medições em um painel e exporte uma tabela para estudar os dados.</p><svg aria-hidden="true" viewBox="0 0 480 184"><rect x="70" y="10" width="345" height="160" rx="24" fill="#dbeafe"/><circle cx="145" cy="90" r="48" fill="#1250ad"/><path d="M145 62v56M117 90h56" stroke="white" stroke-width="16"/><path d="M220 65h162M220 95h132M220 125h87" stroke="#6c99cf" stroke-width="12" stroke-linecap="round"/></svg></section><section class="card calculadora" id="calculadora">
+  <p class="eyebrow">Ferramenta educacional · 18+</p><h2>Calculadora Rápida</h2><p class="aviso">Estimativas para adultos; use dados fictícios em demonstrações escolares.</p>
+  <form method="post" action="{{ url_for('public.calcular') }}" class="grade-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Peso (kg)
+      <input name="peso" inputmode="decimal" placeholder="70" value="{{ valores.get('peso', '') }}" required></label>
+    <label>Altura (m)
+      <input name="altura" inputmode="decimal" placeholder="1.75" value="{{ valores.get('altura', '') }}" required></label>
+    <label>Idade
+      <input name="idade" type="number" min="18" max="120" placeholder="30" value="{{ valores.get('idade', '') }}" required></label>
+    <label>Sexo
+      <select name="sexo" required>
+        <option value="1" {{ 'selected' if valores.get('sexo') == '1' }}>Masculino</option>
+        <option value="0" {{ 'selected' if valores.get('sexo') == '0' }}>Feminino</option>
+      </select></label>
+    <button class="btn" type="submit">Calcular IMC e Gordura</button>
+  </form>
+
+  {% if resultado %}
+  <div class="resultado" aria-live="polite">
+    <div><span>IMC</span><strong>{{ resultado.imc }}</strong><small>{{ resultado.classificacao_imc }}</small></div>
+    <div><span>% de gordura (Deurenberg)</span>
+      <strong>{{ resultado.percentual_gordura if resultado.percentual_gordura is not none else '—' }}{{ '%' if resultado.percentual_gordura is not none }}</strong>
+      <small>{{ resultado.classificacao_gordura }}</small></div>
+    <div><span>Faixa de referência</span><strong>{{ resultado.peso_ideal_min }}–{{ resultado.peso_ideal_max }} kg</strong><small>IMC 18,5 a 24,9</small></div>
+  </div>
+  <p class="aviso">Estimativa educacional para adultos. Este resultado não é salvo e não substitui avaliação profissional.</p>
+  {% endif %}
+</section></div>
+{% endblock %}

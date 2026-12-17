@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Perfil — VitalCore{% endblock %}
+{% block conteudo %}
+<section class="card form-card largo-card">
+  <p class="eyebrow">Configurações da conta</p><h1>Minha conta</h1>
+  <p class="aviso">Atualize seus parâmetros biométricos base para os cálculos de IMC e Percentual de Gordura.</p>
+  <div class="identidade">
+    <img src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="" width="56" height="56">
+    <div><strong>{{ usuario.nome }}</strong> <span class="selo">Perfil: {{ usuario.role }}{{ ' (inicial)' if dono }}</span><br><small>{{ usuario.email }}</small></div>
+    <small class="desde">Membro desde: {{ membro_desde }}</small>
+  </div>
+
+  <form method="post" action="{{ url_for('user.perfil') }}" class="grade-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nome completo<input name="nome" value="{{ usuario.nome }}" maxlength="120" required></label>
+    <label>E-mail<input type="email" name="email" value="{{ usuario.email }}" required></label>
+    <label>Idade<input type="number" name="idade" min="18" max="120" value="{{ usuario.idade }}" required></label>
+    <label>Sexo
+      <select name="sexo"><option value="1" {{ 'selected' if usuario.sexo == 1 }}>Masculino</option><option value="0" {{ 'selected' if usuario.sexo == 0 }}>Feminino</option></select></label>
+    <label>Altura (m)<input name="altura" inputmode="decimal" value="{{ usuario.altura }}" required></label>
+    <label>Nova senha (opcional)
+      <span class="senha">
+        <input type="password" name="nova_senha" id="nova_senha" minlength="8" autocomplete="new-password">
+        <button type="button" class="olho" data-alvo="nova_senha" aria-label="Mostrar senha" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18"/></svg>
+        </button>
+      </span></label>
+    <label>Senha atual (para trocar e-mail ou senha)<input type="password" name="senha_atual" autocomplete="current-password"></label>
+    <button class="btn largo" type="submit">Salvar Alterações</button>
+  </form>
+
+  <div class="zona-perigo">
+    {% if dono %}
+      <p class="aviso">Você é o administrador inicial: esta conta não pode ser desativada.</p>
+    {% else %}
+      <form method="post" action="{{ url_for('user.perfil_desativar') }}"
+            onsubmit="return confirm('Desativar sua conta? Você será desconectado e só um administrador poderá reativá-la.')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn-perigo" type="submit">Desativar Conta (Soft Delete)</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

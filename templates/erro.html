@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{{ codigo }} — {{ titulo }}{% endblock %}
+{% block conteudo %}
+<section class="card form-card centro">
+  <p class="eyebrow">Central de mensagens</p><h1>{{ codigo }} — {{ titulo }}</h1>
+  <p>{{ mensagem }}</p>
+  {% if codigo == 400 %}<p>Volte à página anterior para revisar o formulário.</p>{% endif %}
+  <a class="btn" href="{{ url_for('user.dashboard') if logado else url_for('public.index') }}">
+    {{ 'Voltar ao Meu Painel' if logado else 'Voltar ao início' }}</a>
+</section>
+{% endblock %}

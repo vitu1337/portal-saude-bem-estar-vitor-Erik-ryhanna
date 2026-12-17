@@ -1,0 +1,8 @@
+<section class="resumo">
+  <div class="card stat"><span>Peso atual</span><strong>{{ ultimo.peso ~ ' kg' if ultimo else '—' }}</strong></div>
+  <div class="card stat"><span>IMC</span><strong>{{ ultimo.imc if ultimo else '—' }}</strong><small>{{ ultimo.classificacao_imc if ultimo else '' }}</small></div>
+  <div class="card stat"><span>% de gordura</span>
+    <strong>{{ (ultimo.percentual_gordura ~ '%') if ultimo and ultimo.percentual_gordura is not none else '—' }}</strong>
+    <small>{{ ultimo.classificacao_gordura if ultimo else '' }}</small></div>
+  <div class="card stat"><span>Faixa de referência do IMC</span><strong>{{ peso_ideal[0] }}–{{ peso_ideal[1] }} kg</strong><small>para {{ usuario.altura }} m</small></div>
+</section>

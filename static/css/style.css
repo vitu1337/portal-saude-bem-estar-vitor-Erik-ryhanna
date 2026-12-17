@@ -1,0 +1,8 @@
+:root{--bg:#edf4fb;--paper:#ffffff;--ink:#142d49;--key:#1250ad;--on:white;--line:#abbfd6;--other:#007a75;--target:#b45215;--r:14px;}
+
+header{border-top:5px solid var(--key);box-shadow:0 2px 16px #24487210}
+main{max-width:1080px}.home{grid-template-columns:1fr;gap:0}.hero{display:grid;grid-template-columns:2fr 1fr;align-items:center}
+.hero svg{grid-area:1/2/4/3}.hero h1{font-size:clamp(2rem,4vw,3rem);margin:0}
+.auth-layout{display:block}.auth-layout .form-card{max-width:490px;margin:8vh auto}
+.card{box-shadow:0 5px 20px #1d49810a}.grafico{height:390px}.stat strong{font-variant-numeric:tabular-nums}
+@media(min-width:780px){.form-medicao,.form-meta{grid-template-columns:1fr 1fr}.timeline{display:block}.item{display:grid;grid-template-columns:1fr 2fr 2fr;align-items:center;gap:1rem}.item img{height:120px}}

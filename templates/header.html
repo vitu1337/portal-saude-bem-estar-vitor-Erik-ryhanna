@@ -1,0 +1,12 @@
+<header>
+<a class="marca" href="/"><img src="/static/images/logo.svg" alt="" width="40" height="40">VitalCore</a>
+<nav aria-label="Principal">
+<a href="/">Início</a><a href="/sobre">Sobre</a>
+{% if logado %}
+<a href="/dashboard">Meu Painel</a><a href="/perfil">Perfil</a>
+{% if sessao_role == "admin" %}<a href="/admin/dashboard">Admin</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sair</button></form>
+{% else %}
+<a href="/login">Entrar</a><a class="btn" href="/register">Criar conta</a>
+{% endif %}
+</nav></header>

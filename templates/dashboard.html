@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block titulo %}Meu Painel · VitalCore{% endblock %}
+{% block head %}<script src="/static/js/chart.js"></script>{% endblock %}
+{% block conteudo %}
+<p class="eyebrow">VitalCore · Área privada</p>
+<h1>Visão geral · {{ usuario.nome }}</h1>
+<p>Para esta atividade, use dados de adultos fictícios e imagens de exemplo.</p>
+<p><a href="#registrar">Registrar medição ↓</a> · <a href="#timeline">Consultar fotos ↓</a></p>
+{% include 'indicadores.html' %}
+<p>{{ extra }} {{ 'dia' if extra == 1 else 'dias' }} com registro · <a href="/historico.csv" download>Baixar tabela CSV</a></p>{% include 'medicao.html' %}
+{% include 'grafico.html' %}
+{% include 'metas.html' %}
+{% include 'fotos.html' %}
+<script type="application/json" id="dados-grafico">{{ dados_grafico|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endblock %}

@@ -1,0 +1,24 @@
+<section class="card">
+  <h2>Medições por data</h2>
+  <p class="aviso">Consulte as imagens e informações associadas a cada registro.</p>
+  <div class="barra-filtros">
+    <input type="search" id="busca" placeholder="Buscar por observação ou data" aria-label="Buscar">
+    <select id="ordem" aria-label="Ordenar"><option value="desc">Ordenar: Mais recentes</option><option value="asc">Ordenar: Mais antigos</option></select>
+    <select id="filtro-tl" aria-label="Periodicidade"><option value="todos">Periodicidade: Todas</option>
+      {% for chave, nome in PERIODICIDADES.items() %}<option value="{{ chave }}">{{ nome }}</option>{% endfor %}</select>
+  </div>
+  <div class="timeline" id="timeline">
+    {% for r in timeline %}
+    <article id="{{ r.historico_id }}" class="item" data-p="{{ r.periodicidade }}" data-ordem="{{ r.data_registro }}.{{ "%06d"|format(r.ordem|default(0)) }}"
+             data-busca="{{ (r.observacoes ~ ' ' ~ r.data_br)|lower }}">
+      <img src="{{ foto_url(r.url_foto) }}" alt="Foto da medição de {{ r.data_br }}" loading="lazy"
+           onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default_avatar.png') }}'">
+      <div class="linha"><span class="selo">{{ r.periodicidade_nome }}</span><time>{{ r.data_br }}</time></div>
+      <p><strong>Peso:</strong> {{ r.peso }} kg<br>
+         <strong>IMC:</strong> {{ r.imc }} ({{ r.classificacao_imc }})<br>
+         <strong>% Gordura:</strong> {{ r.percentual_gordura if r.percentual_gordura is not none else '—' }}{{ '%' if r.percentual_gordura is not none }} ({{ r.classificacao_gordura }})</p>
+      {% if r.observacoes %}<p class="obs">{{ r.observacoes }}</p>{% endif %}
+    </article>
+    {% else %}<p class="aviso">Nenhum registro ainda. Salve sua primeira medição com foto.</p>{% endfor %}
+  </div>
+</section>

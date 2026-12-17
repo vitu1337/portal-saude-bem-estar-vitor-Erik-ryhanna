@@ -1,0 +1,72 @@
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main,footer{width:min(1160px,92%);margin:4vh auto}
+footer{text-align:center;font-size:.85rem;padding:2rem 0}
+header,nav,.marca,.identidade,.acoes,.filtros,.barra-filtros,.linha{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{padding:1rem 5%;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}
+.marca{font-size:1.45rem;font-weight:850;letter-spacing:-.06em}
+a{color:var(--key);font-weight:650;text-underline-offset:4px}
+header a,.btn{text-decoration:none}
+a:hover{text-decoration:underline}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:var(--paper)}
+h1,h2,h3{line-height:1.12;margin:.4em 0 .7em;letter-spacing:-.035em}
+h1{font-size:clamp(1.8rem,4vw,3rem)}
+.hero h1,.auth-intro h2{font-size:clamp(2.4rem,5vw,4.8rem)}
+.eyebrow,.selo{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:var(--key)}
+.card,.item,[role=alert],.identidade{padding:clamp(16px,2.3vw,32px);border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.card,.resumo,.identidade,.item{margin-bottom:1rem}
+.form-card{max-width:680px;margin:2rem auto;width:100%}
+.grid,.grade-form,.home,.auth-layout,.resumo,.resultado,.timeline,.form-medicao,.form-meta{display:grid;gap:1rem}
+.home,.auth-layout{grid-template-columns:1fr 1fr;align-items:center;gap:5%;min-height:65vh}
+.hero svg,.auth-intro svg{width:100%;max-height:220px}
+.grade-form,.form-medicao,.form-meta{grid-template-columns:repeat(2,1fr)}
+.resumo,.resultado,.timeline{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.resumo strong,.resultado strong{display:block;color:var(--key);font-size:1.65rem}
+label{display:block;font-size:.91rem;font-weight:600;margin:.45rem 0}
+input:not([type=checkbox]),select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:inherit;padding:.72rem;font:inherit;border-radius:min(var(--r),12px);margin-top:.35rem}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.7}
+input[type=checkbox]{accent-color:var(--key);width:20px;height:20px;vertical-align:middle}
+button,.btn,summary,.mini{display:inline-block;padding:.68rem 1rem;border:0;font:600 .93rem/1.45 system-ui;border-radius:min(var(--r),24px);background:var(--key);color:var(--on);cursor:pointer}
+button:hover,.btn:hover{filter:brightness(.9)}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--other);outline-offset:3px}
+.btn-perigo,.link-perigo,.vermelho,.error,.caps,.warning{background:#ffe5e8;color:#861837}
+.senha{position:relative;display:block}.senha input{padding-right:3rem}
+.olho{position:absolute;right:0;top:6px;background:none;color:inherit}.olho:not(.ativo) .risco{display:none}
+.largo,.direita,.form-meta button,.grade-form>.btn{grid-column:1/-1}
+.zona-perigo,.resultado,.grafico,.tabela-rolagem,.barra-filtros{margin-top:1.2rem}
+.tabela-rolagem{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}
+td,th{text-align:left;padding:.75rem;border-bottom:1px solid var(--line)}
+.stat{margin-bottom:0}
+#ritmo{margin:1rem 0}
+.form-card input[type=password],.form-card .senha input{padding-right:3.25rem}
+#registrar,#timeline{scroll-margin-top:5rem}
+.grafico{height:320px;position:relative;min-width:0;overflow:hidden}
+.grafico canvas{max-width:100%;max-height:100%}
+.filtros{gap:.45rem}.filtros button:not(.ativo){background:var(--bg);color:inherit}
+.barra-filtros>*{flex:1 1 170px}.timeline{margin-top:1rem}
+.item img{width:100%;height:210px;object-fit:contain;background:var(--bg);border-radius:var(--r)}
+.metas{padding:0;list-style:none}.metas li{margin:1rem 0}.feita{text-decoration:line-through}
+.barra{background:var(--line);margin:.7rem 0}.barra div{height:6px;background:var(--key)}
+[hidden]{display:none!important}
+@media(max-width:780px){
+.home,.auth-layout,.grid,.grade-form,.form-medicao,.form-meta{grid-template-columns:1fr;gap:.75rem}
+nav{gap:.7rem;font-size:.9rem}.hero svg,.auth-intro svg{max-height:135px}
+header{padding:1rem 4%}.grafico{height:260px}
+}
+
+/* Navegação por teclado, mensagens e textos extensos. */
+.skip:focus{position:fixed;z-index:10;left:0;padding:1rem}
+input,select,textarea,button,summary{max-width:100%}
+.senha input{min-height:48px}
+.senha .olho{display:flex;align-items:center;height:46px;top:6px}
+button,summary,.mini{white-space:normal;overflow-wrap:anywhere}
+.identidade>div,.linha time,.meta-linha span{overflow-wrap:anywhere}
+.tabela-rolagem:focus-visible{outline-offset:-3px}
+@media(max-width:480px){
+  .card{padding:14px}
+  nav a,nav button{min-height:36px;display:inline-flex;align-items:center}
+  .filtros button{padding:.6rem .75rem}
+  .timeline .item img{float:none;width:100%;margin:0 0 .7rem}
+  input[type=file]::file-selector-button{max-width:95%}
+}

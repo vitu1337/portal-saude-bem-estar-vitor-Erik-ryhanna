@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastro — VitalCore{% endblock %}
+{% block conteudo %}
+<div class="auth-layout">
+  
+<section class="card form-card">
+  <h1>Criar Nova Conta</h1>
+  <form method="post" action="{{ url_for('auth.register') }}" class="grade-form" data-submit-once data-submit-label="Cadastrando…">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nome completo<input name="nome" value="{{ valores.get('nome', '') }}" maxlength="120" required></label>
+    <label>E-mail<input type="email" name="email" value="{{ valores.get('email', '') }}" autocomplete="email" required></label>
+    <label>Idade<input type="number" name="idade" min="18" max="120" value="{{ valores.get('idade', '') }}" required></label>
+    <label>Sexo
+      <select name="sexo" required>
+        <option value="1" {{ 'selected' if valores.get('sexo') == '1' }}>Masculino</option>
+        <option value="0" {{ 'selected' if valores.get('sexo') == '0' }}>Feminino</option>
+      </select></label>
+    <label>Altura (m)<input name="altura" inputmode="decimal" placeholder="1.75" value="{{ valores.get('altura', '') }}" required></label>
+    <label>Senha (mín. 8 caracteres)
+      <span class="senha">
+        <input type="password" name="senha" id="senha" minlength="8" autocomplete="new-password" required>
+        <button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18"/></svg>
+        </button>
+      </span>
+    </label>
+    <p class="caps" id="caps" role="status" hidden>⚠ Atenção: Caps Lock ativado!</p>
+    {% if exige_codigo %}
+    <label class="largo">Código de configuração inicial (somente para o primeiro administrador)<input type="password" name="setup_token" autocomplete="off" required></label>
+    {% endif %}
+    <button class="btn largo" type="submit">Cadastrar</button>
+  </form>
+  <p class="centro">Já possui uma conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>
+</section>
+</div>
+{% endblock %}
